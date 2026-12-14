@@ -1,0 +1,24 @@
+{
+ "posts": [
+  {
+   "id": "abc",
+   "title": "长期外包：商品资料采集爬虫开发",
+   "summary": "用 Python 采集公开商品信息并入库",
+   "comments_count": 7,
+   "published_at": "2026-12-07T10:00:00",
+   "tags": [
+    {
+     "name": "爬虫"
+    }
+   ]
+  },
+  {
+   "id": "def",
+   "title": "招 UI 设计师兼职",
+   "summary": "设计 App 界面",
+   "comments_count": 3,
+   "published_at": "2026-12-08",
+   "tags": []
+  }
+ ]
+}

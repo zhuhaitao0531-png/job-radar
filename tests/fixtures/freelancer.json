@@ -1,0 +1,99 @@
+{
+ "status": "success",
+ "result": {
+  "projects": [
+   {
+    "id": 1001,
+    "title": "Python web scraper for hotel prices",
+    "seo_url": "python/hotel-price-scraper",
+    "type": "fixed",
+    "description": "Need a scraper that collects hotel prices daily from 3 public sites and exports CSV. Python preferred.",
+    "budget": {
+     "minimum": 100,
+     "maximum": 250
+    },
+    "currency": {
+     "code": "USD",
+     "exchange_rate": 1
+    },
+    "bid_stats": {
+     "bid_count": 12,
+     "bid_avg": 180
+    },
+    "time_submitted": 1797200000,
+    "jobs": [
+     {
+      "name": "Web Scraping"
+     },
+     {
+      "name": "Python"
+     }
+    ]
+   },
+   {
+    "id": 1002,
+    "title": "Telegram bot automation for channel posts",
+    "seo_url": "bots/telegram-channel-bot",
+    "type": "fixed",
+    "description": "Bot that schedules posts and pulls RSS via API.",
+    "budget": {
+     "minimum": 2000,
+     "maximum": 10000
+    },
+    "currency": {
+     "code": "INR",
+     "exchange_rate": 0.012
+    },
+    "bid_stats": {
+     "bid_count": 40
+    },
+    "time_submitted": 1797200000,
+    "jobs": [
+     {
+      "name": "Telegram API"
+     }
+    ]
+   },
+   {
+    "id": 1003,
+    "title": "Logo design for coffee shop",
+    "seo_url": "design/logo",
+    "type": "fixed",
+    "description": "Need a modern logo.",
+    "budget": {
+     "minimum": 30,
+     "maximum": 80
+    },
+    "currency": {
+     "code": "USD",
+     "exchange_rate": 1
+    },
+    "bid_stats": {
+     "bid_count": 90
+    },
+    "time_submitted": 1797200000,
+    "jobs": []
+   },
+   {
+    "id": 1004,
+    "title": "Automation bot to bypass captcha on ticket site",
+    "seo_url": "bots/ticket",
+    "type": "fixed",
+    "description": "Must bypass captcha.",
+    "budget": {
+     "minimum": 50,
+     "maximum": 500
+    },
+    "currency": {
+     "code": "USD",
+     "exchange_rate": 1
+    },
+    "bid_stats": {
+     "bid_count": 5
+    },
+    "time_submitted": 1797200000,
+    "jobs": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+# job-radar default profile. Copy to config.toml and edit to match your own skills.
+
+# A lead is only scored when its title matches this pattern (keeps noise out).
+core_pattern = 'scrap|crawl|spider|爬虫|采集|reverse|逆向|\bcli\b|automat|自动化|\bbot\b|\bapi\b|backend|后端|extension|插件|webhook|integration|agent|mcp'
+
+# Leads whose text matches this are dropped: off-topic work, scams, and jobs
+# that break platform rules (CAPTCHA bypass, fake reviews, ticket/visa bots...).
+avoid_pattern = 'vfs|appointment booking|visa slot|quotex|binary option|cold call|sales|marketing|financial analyst|customer serv|account exec|recruit|logo|graphic design|video edit|seo writer|article|essay|homework|assignment|thesis|casino|gambl|crypto wallet|airdrop|adult|fake review|follower|captcha solv|bypass'
+
+# Minimum score for a lead to appear in the report.
+min_score = 4
+
+# Skill groups: a regex, a weight, and a label. Title matches count twice.
+[[skills]]
+label = "scraping"
+pattern = 'scrap|crawl|spider|爬虫|采集|抓取|data extract|web extract'
+weight = 5
+
+[[skills]]
+label = "reverse-eng"
+pattern = 'reverse.?engineer|逆向|decompil|\bapk\b|frida|抓包'
+weight = 5
+
+[[skills]]
+label = "cli"
+pattern = '\bcli\b|command.?line|命令行'
+weight = 4
+
+[[skills]]
+label = "automation"
+pattern = 'automat|自动化|\bbot\b|playwright|selenium|puppeteer|\brpa\b'
+weight = 4
+
+[[skills]]
+label = "backend-api"
+pattern = '\bapi\b|backend|后端|fastapi|flask|django|node\.?js|\brest\b|webhook'
+weight = 3
+
+[[skills]]
+label = "ai"
+pattern = '\bai\b|\bllm\b|gpt|claude|\bagent\b|openai|\brag\b|chatbot|\bmcp\b'
+weight = 3
+
+[[skills]]
+label = "python-go"
+pattern = 'python|golang|\bgo\b|rust'
+weight = 2
+
+[[skills]]
+label = "data"
+pattern = '\betl\b|data pipeline|postgres|mysql|数据处理'
+weight = 2
+
+[sources.freelancer]
+enabled = true
+queries = ["scraping", "web scraper", "reverse engineering", "automation python", "api integration", "chrome extension", "telegram bot", "ai agent", "cli tool", "data extraction"]
+per_query = 30
+
+[sources.remoteok]
+enabled = true
+
+[sources.eleduck]
+enabled = true
+pages = 2
+
+[sources.github]
+enabled = true
+queries = ["scraper", "cli", "api"]
+min_usd = 50

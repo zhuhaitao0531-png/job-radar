@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+seen.jsonl
+report*.md
+leads*.json
+my.toml
+.env
