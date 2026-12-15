@@ -1,69 +1,166 @@
-# job-radar default profile. Copy to config.toml and edit to match your own skills.
+# job-radar default profile: a generalist developer who works with AI assistance.
+# Copy to my.toml and edit to match your own skills.
 
-# A lead is only scored when its title matches this pattern (keeps noise out).
-core_pattern = 'scrap|crawl|spider|爬虫|采集|reverse|逆向|\bcli\b|automat|自动化|\bbot\b|\bapi\b|backend|后端|extension|插件|webhook|integration|agent|mcp'
+# A lead is only scored when its title looks like software work.
+core_pattern = 'scrap|crawl|spider|爬虫|采集|reverse|逆向|\bcli\b|automat|自动化|\bbot\b|\bapi\b|backend|后端|front.?end|前端|full.?stack|全栈|extension|插件|webhook|integrat|agent|\bmcp\b|develop|开发|engineer|programm|程序|\bcode\b|coding|script|脚本|\bapp\b|website|web app|网站|小程序|dashboard|\bdata\b|数据|python|javascript|typescript|react|\bvue\b|next\.?js|node|golang|rust|java\b|php|wordpress|shopify|flutter|android|\bios\b|machine learning|\bml\b|\bai\b|\bllm\b|gpt|chatbot|ocr|excel|vba|apps script|sql|database|docker|devops|deploy|aws|cloud|electron|desktop|game|godot|unity|telegram|discord|whatsapp|slack|飞书|钉钉|企业微信|zapier|n8n|stripe|pdf|测试|\bqa\b|automation test'
 
 # Leads whose text matches this are dropped: off-topic work, scams, and jobs
 # that break platform rules (CAPTCHA bypass, fake reviews, ticket/visa bots...).
-avoid_pattern = 'vfs|appointment booking|visa slot|quotex|binary option|cold call|sales|marketing|financial analyst|customer serv|account exec|recruit|logo|graphic design|video edit|seo writer|article|essay|homework|assignment|thesis|casino|gambl|crypto wallet|airdrop|adult|fake review|follower|captcha solv|bypass'
+avoid_pattern = 'vfs|appointment booking|visa slot|quotex|binary option|cold call|telemarket|sales rep|sales manager|account exec|marketing manager|financial analyst|customer serv|recruit|logo design|graphic design|video edit|voice.?over|transcription|data entry|virtual assistant|seo writer|ghostwrit|article writ|essay|homework|assignment|thesis|exam|casino|gambl|betting|crypto wallet|airdrop|adult|nsfw|onlyfans|fake review|follower|likes bot|captcha solv|bypass|crack|keygen|cheat|aimbot|hack (an|into)|password recover|bating|betting site|gaming bet|^\s*\[?个人接单|个人接单\]|^\s*\[?接单\]|seeking work|for hire\]|available for (work|hire)|mobcash|1xbet|auto.?bid|bidding tool|mass dm|cloudflare (capcha|captcha|bypass)|overcome cloudflare|capcha|post.?views?|view.?boost|reactions? (boost|bot)|live.?stream join|seller or business contact|contact details from social|email list scrap|phone numbers? scrap'
 
 # Minimum score for a lead to appear in the report.
 min_score = 4
 
 # Skill groups: a regex, a weight, and a label. Title matches count twice.
+# Weight 5 = strongest edge, 3 = solid, 2 = can do.
+
 [[skills]]
 label = "scraping"
-pattern = 'scrap|crawl|spider|爬虫|采集|抓取|data extract|web extract'
+pattern = 'scrap|crawl|spider|爬虫|采集|抓取|data extract|web extract|data mining|price monitor|监控'
+weight = 5
+
+[[skills]]
+label = "automation"
+pattern = 'automat|自动化|\bbot\b|playwright|selenium|puppeteer|\brpa\b|workflow|cron|定时'
+weight = 5
+
+[[skills]]
+label = "ai-llm"
+pattern = '\bai\b|\bllm\b|gpt|claude|openai|gemini|\bagent\b|\brag\b|chatbot|\bmcp\b|langchain|prompt|embedding|向量|大模型|智能体'
 weight = 5
 
 [[skills]]
 label = "reverse-eng"
-pattern = 'reverse.?engineer|逆向|decompil|\bapk\b|frida|抓包'
+pattern = 'reverse.?engineer|逆向|decompil|\bapk\b|frida|抓包|protocol analysis|hidden api'
 weight = 5
 
 [[skills]]
-label = "cli"
-pattern = '\bcli\b|command.?line|命令行'
-weight = 4
-
-[[skills]]
-label = "automation"
-pattern = 'automat|自动化|\bbot\b|playwright|selenium|puppeteer|\brpa\b'
-weight = 4
-
-[[skills]]
 label = "backend-api"
-pattern = '\bapi\b|backend|后端|fastapi|flask|django|node\.?js|\brest\b|webhook'
-weight = 3
+pattern = '\bapi\b|backend|后端|fastapi|flask|django|node\.?js|express|\brest\b|graphql|webhook|microservice|服务端'
+weight = 4
 
 [[skills]]
-label = "ai"
-pattern = '\bai\b|\bllm\b|gpt|claude|\bagent\b|openai|\brag\b|chatbot|\bmcp\b'
-weight = 3
+label = "integrations"
+pattern = 'integrat|对接|zapier|\bmake\.com|n8n|stripe|paypal|shopify api|hubspot|salesforce|airtable|notion|google sheets|apps script|airtable|crm|erp|oauth'
+weight = 4
 
 [[skills]]
-label = "python-go"
-pattern = 'python|golang|\bgo\b|rust'
-weight = 2
+label = "chat-bots"
+pattern = 'telegram|discord|whatsapp|slack|line bot|wechat|微信|飞书|钉钉|企业微信|lark'
+weight = 4
+
+[[skills]]
+label = "cli-tools"
+pattern = '\bcli\b|command.?line|命令行|terminal tool|sdk|library|package'
+weight = 4
 
 [[skills]]
 label = "data"
-pattern = '\betl\b|data pipeline|postgres|mysql|数据处理'
+pattern = 'pandas|data analy|数据分析|dashboard|看板|visuali|可视化|\betl\b|data pipeline|power bi|tableau|jupyter|excel|vba|spreadsheet|报表|csv'
+weight = 4
+
+[[skills]]
+label = "ml-cv"
+pattern = 'machine learning|\bml\b|deep learning|pytorch|tensorflow|computer vision|\bcv\b|opencv|\bocr\b|\bnlp\b|classif|predict|yolo|fine.?tun|kaggle|识别'
+weight = 3
+
+[[skills]]
+label = "web-frontend"
+pattern = 'front.?end|前端|react|next\.?js|\bvue\b|nuxt|svelte|tailwind|landing page|website|网站|网页|html|css|javascript|typescript|full.?stack|全栈|web app'
+weight = 3
+
+[[skills]]
+label = "cms-ecommerce"
+pattern = 'wordpress|woocommerce|shopify|wix|webflow|magento|plugin|插件|电商'
+weight = 3
+
+[[skills]]
+label = "browser-ext"
+pattern = 'chrome extension|browser extension|firefox add|userscript|tampermonkey|油猴|浏览器插件|扩展'
+weight = 4
+
+[[skills]]
+label = "desktop"
+pattern = 'electron|tauri|pyqt|pyside|tkinter|wpf|desktop app|桌面|windows app|\.exe'
+weight = 3
+
+[[skills]]
+label = "mobile"
+pattern = 'flutter|react native|android|\bios\b|swift|kotlin|小程序|mini.?program|uni.?app|mobile app|移动端|\bapp\b'
+weight = 2
+
+[[skills]]
+label = "devops-cloud"
+pattern = 'docker|kubernetes|\bk8s\b|devops|ci/cd|github actions|deploy|部署|aws|gcp|azure|vercel|cloudflare|linux|nginx|server|服务器|supabase|firebase'
+weight = 3
+
+[[skills]]
+label = "database"
+pattern = '\bsql\b|postgres|mysql|sqlite|mongodb|redis|database|数据库|schema|supabase'
+weight = 3
+
+[[skills]]
+label = "docs-pdf"
+pattern = '\bpdf\b|docx|word document|ocr|invoice|发票|文档处理|report generat|latex|markdown'
+weight = 3
+
+[[skills]]
+label = "testing-qa"
+pattern = 'test automation|automated test|自动化测试|pytest|cypress|playwright test|unit test|单元测试|qa automation|\bbug fix|debug|修复'
+weight = 3
+
+[[skills]]
+label = "games"
+pattern = 'godot|unity|phaser|pygame|html5 game|web game|小游戏|game dev'
+weight = 2
+
+[[skills]]
+label = "languages"
+pattern = 'python|golang|\bgo\b|rust|typescript|node|java\b|c#|php|ruby|c\+\+'
 weight = 2
 
 [sources.freelancer]
 enabled = true
-queries = ["scraping", "web scraper", "reverse engineering", "automation python", "api integration", "chrome extension", "telegram bot", "ai agent", "cli tool", "data extraction"]
 per_query = 30
+queries = [
+  "web scraping", "data extraction", "automation python", "browser automation", "selenium",
+  "api integration", "backend developer", "fastapi", "node.js api", "webhook",
+  "telegram bot", "discord bot", "whatsapp bot", "chatbot", "ai agent", "openai api", "llm", "rag",
+  "chrome extension", "excel vba", "google apps script", "data analysis python", "dashboard",
+  "machine learning", "ocr", "pdf processing", "react developer", "next.js", "wordpress plugin",
+  "shopify app", "zapier", "n8n", "docker deploy", "electron app", "reverse engineering", "cli tool",
+  "bug fix python", "flutter app",
+]
 
 [sources.remoteok]
 enabled = true
 
+[sources.remotive]
+enabled = true
+
+[sources.jobicy]
+enabled = true
+
+[sources.himalayas]
+enabled = true
+pages = 5
+
+[sources.weworkremotely]
+enabled = true
+
+[sources.hn_freelance]
+enabled = true
+
+[sources.v2ex]
+enabled = true
+nodes = ["outsourcing", "jobs"]
+
 [sources.eleduck]
 enabled = true
-pages = 2
+pages = 3
+categories = [5, 22]
 
 [sources.github]
 enabled = true
-queries = ["scraper", "cli", "api"]
+queries = ["scraper", "api", "automation"]
 min_usd = 50

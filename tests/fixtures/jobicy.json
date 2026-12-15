@@ -1,0 +1,35 @@
+{
+ "jobs": [
+  {
+   "id": "21",
+   "url": "https://jobicy.com/jobs/21",
+   "jobTitle": "Backend Developer (Node.js API)",
+   "companyName": "Acme",
+   "jobIndustry": [
+    "Programming"
+   ],
+   "jobType": [
+    "Contract"
+   ],
+   "jobDescription": "<p>REST API and webhooks</p>",
+   "pubDate": "2026-12-13 09:00:00",
+   "salaryMin": 50,
+   "salaryMax": 70,
+   "salaryCurrency": "USD"
+  },
+  {
+   "id": "22",
+   "url": "https://jobicy.com/jobs/22",
+   "jobTitle": "Senior Engineer",
+   "companyName": "Big",
+   "jobIndustry": [
+    "Programming"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobDescription": "perm",
+   "pubDate": "2026-12-13"
+  }
+ ]
+}

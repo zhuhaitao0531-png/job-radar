@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "job-radar"
-version = "0.1.0"
+version = "0.2.0"
 description = "Scan public freelance and bounty APIs, score each lead against your skills, and get a ranked report."
 readme = "README.md"
 license = { text = "MIT" }

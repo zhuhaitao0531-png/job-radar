@@ -2,15 +2,21 @@
 
 [中文说明](README.zh-CN.md)
 
-Stop scrolling five freelance sites. `job-radar` reads their **public APIs**, scores every lead against the skills *you* list, and gives you one ranked report: best fit, least competition and biggest budget first.
+Stop scrolling ten freelance sites. `job-radar` reads their **public APIs**, scores every lead against the skills *you* list, and gives you one ranked report: best fit, least competition and biggest budget first.
 
 ```
 $ jobradar scan --seen seen.jsonl --out report.md
-[info] freelancer: 216 leads
-[info] remoteok: 4 leads
-[info] eleduck: 50 leads
-[info] github: 3 leads
-[info] wrote report.md: 30 of 273 leads
+[info] freelancer: 439 leads
+[info] remoteok: 7 leads
+[info] remotive: 6 leads
+[info] jobicy: 4 leads
+[info] himalayas: 20 leads
+[info] weworkremotely: 38 leads
+[info] hn_freelance: 0 leads
+[info] v2ex: 22 leads
+[info] eleduck: 86 leads
+[info] github: 11 leads
+[info] wrote report.md: 150 of 623 leads
 ```
 
 | Score | New | Source | Lead | Budget | Bids/comments | Matched |
@@ -25,9 +31,15 @@ $ jobradar scan --seen seen.jsonl --out report.md
 
 | Source | What it reads | Notes |
 |---|---|---|
-| Freelancer.com | active projects API | budgets converted to USD with the API's own exchange rate |
-| RemoteOK | public jobs API | keeps contract / freelance / part-time developer roles only |
-| Eleduck (电鸭) | outsourcing category API | Chinese remote-work community |
+| Freelancer.com | active projects API | 38 default queries; budgets converted to USD with the API's own exchange rate |
+| RemoteOK | public jobs API | contract / freelance / part-time developer roles only |
+| Remotive | public remote-jobs API | contract, freelance, part-time |
+| Jobicy | public remote-jobs API (dev) | contract, freelance, part-time |
+| Himalayas | public jobs feed | Contractor and Part Time roles |
+| We Work Remotely | programming RSS feeds | posts that mention contract / freelance / part-time |
+| Hacker News | monthly "Freelancer? Seeking freelancer?" thread | only SEEKING FREELANCER posts (people hiring) |
+| V2EX | `outsourcing` and `jobs` nodes | Chinese dev community; jobs node filtered to outsourcing/part-time |
+| Eleduck (电鸭) | job-post categories | Chinese remote-work community |
 | GitHub | issues labelled `bounty` | drops point/token bounties and anything under $50 cash |
 
 Adding a source is one file in `jobradar/sources/` with a `fetch()` (network) and a pure `parse()` (testable offline).
@@ -59,12 +71,12 @@ Run it from cron or Task Scheduler with `--seen` and you get a daily "what's new
 
 Copy [`jobradar/default_config.toml`](jobradar/default_config.toml) to `my.toml` and edit:
 
-- `[[skills]]`: regex, weight and label for each thing you can do. A match in the title counts twice.
+- `[[skills]]`: regex, weight and label for each thing you can do (the default profile has 21 groups, from scraping and AI agents to WordPress, Excel/VBA and Flutter). A match in the title counts twice.
 - `core_pattern`: the title must hit this, which keeps generic posts out.
-- `avoid_pattern`: drop work you won't take (design, sales, and rule-breaking jobs such as CAPTCHA bypass or fake reviews).
+- `avoid_pattern`: drop work you won't take: design, sales, people advertising themselves ("SEEKING WORK", "[个人接单]"), and rule-breaking jobs such as CAPTCHA/Cloudflare bypass, view or follower boosting, auto-bidding bots, gambling, or harvesting personal contact details.
 - `[sources.*]`: search queries, pages, minimum bounty.
 
-Ranking = `score × 6 − competition × 0.3 + budget/100 + 5 if new` (see `scoring.rank_key`).
+Ranking = `score × 6 − competition × 0.3 + budget/100 + 5 if new − age penalty`; a post older than 2 days with 100+ bids sinks hard, because early proposals are the ones that get read (see `scoring.rank_key`).
 
 ## Being a good citizen
 
@@ -77,7 +89,7 @@ Ranking = `score × 6 − competition × 0.3 + budget/100 + 5 if new` (see `scor
 
 ```bash
 pip install -e ".[dev]"
-pytest -q        # 11 offline tests, no network needed
+pytest -q        # 22 offline tests, every source has a fixture, no network needed
 ```
 
 Layout: `sources/` (one module per site) → `models.Lead` (common shape) → `scoring.Scorer` → `report` (md/json/csv), with `store.SeenStore` for new-lead tracking and `cli` tying them together.

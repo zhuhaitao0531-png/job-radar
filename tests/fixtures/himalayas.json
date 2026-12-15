@@ -1,0 +1,26 @@
+{
+ "jobs": [
+  {
+   "title": "Chrome Extension Developer",
+   "companyName": "Ext Inc",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "guid": "https://himalayas.app/companies/ext/jobs/chrome-extension-developer",
+   "applicationLink": "https://himalayas.app/companies/ext/jobs/chrome-extension-developer",
+   "description": "<p>Build a browser extension with TypeScript</p>",
+   "categories": [
+    "Software"
+   ],
+   "pubDate": "2026-12-13"
+  },
+  {
+   "title": "French Interpreter",
+   "companyName": "Lang",
+   "employmentType": "Full Time",
+   "guid": "g2",
+   "description": "interpreting",
+   "categories": []
+  }
+ ]
+}

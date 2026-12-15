@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import re
 
 from .models import Lead
@@ -33,10 +34,26 @@ class Scorer:
         return lead
 
 
-def rank_key(lead: Lead) -> float:
-    """Higher is better: fit first, then less competition, more budget, newness."""
+def age_days(lead: Lead, today: dt.date | None = None) -> float | None:
+    try:
+        posted = dt.date.fromisoformat(lead.posted[:10])
+    except (ValueError, TypeError):
+        return None
+    return ((today or dt.date.today()) - posted).days
+
+
+def rank_key(lead: Lead, today: dt.date | None = None) -> float:
+    """Higher is better: fit first, then less competition, more budget, freshness.
+
+    Early proposals get read; a post older than 2 days with 100+ bids is mostly
+    decided already, so it sinks.
+    """
     comp = lead.competition if lead.competition is not None else 10
+    age = age_days(lead, today)
+    stale = 15 if (age is not None and age > 2 and comp >= 100) else 0
+    old = min(age, 14) * 0.5 if age is not None and age > 2 else 0
     return (lead.score * 6
             - min(comp, 100) * 0.3
             + min(lead.budget_usd_max, 2000) / 100
-            + (5 if lead.is_new else 0))
+            + (5 if lead.is_new else 0)
+            - stale - old)

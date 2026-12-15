@@ -1,0 +1,31 @@
+{
+ "jobs": [
+  {
+   "id": 11,
+   "url": "https://remotive.com/remote-jobs/software-dev/python-scraper-11",
+   "title": "Python Automation Engineer (Contract)",
+   "company_name": "DataCo",
+   "category": "Software Development",
+   "tags": [
+    "python",
+    "scraping"
+   ],
+   "job_type": "contract",
+   "publication_date": "2026-12-12T10:00:00",
+   "salary": "$40-60/hr",
+   "description": "<p>Build Playwright automation and data pipelines.</p>"
+  },
+  {
+   "id": 12,
+   "url": "https://remotive.com/remote-jobs/x-12",
+   "title": "Office Assistant",
+   "company_name": "X",
+   "category": "Marketing",
+   "tags": [],
+   "job_type": "full_time",
+   "publication_date": "2026-12-12",
+   "salary": "",
+   "description": "admin work"
+  }
+ ]
+}
