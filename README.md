@@ -35,7 +35,7 @@ Adding a source is one file in `jobradar/sources/` with a `fetch()` (network) an
 ## Install
 
 ```bash
-pip install git+https://github.com/<you>/job-radar
+pip install git+https://github.com/zhuhaitao0531-png/job-radar
 # or, from a clone:
 pip install -e ".[dev]"
 ```
